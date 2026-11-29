@@ -3525,6 +3525,19 @@ $$(PRODUCT_OUT)/$(2) : $$(LOCAL_PATH)/$(1)
 	$$(transform-prebuilt-to-target)
 endef
 
+# Version of add-radio-file that also checks the sha1sum of the file
+# $(1): filename
+# $(2): sha1sum of the file
+define add-radio-file-sha1-checked
+  $(eval $(call add-radio-file-sha1-checked-internal,$(1),$(notdir $(1)),$(2)))
+endef
+define add-radio-file-sha1-checked-internal
+INSTALLED_RADIOIMAGE_TARGET += $$(PRODUCT_OUT)/$(2)
+$$(PRODUCT_OUT)/$(2) : $$(LOCAL_PATH)/$(1)
+	@echo "$(3)  $$<" | sha1sum -c > /dev/null
+	$$(transform-prebuilt-to-target)
+endef
+
 ## Whether to build from source if prebuilt alternative exists
 ###########################################################
 # $(1): module name
