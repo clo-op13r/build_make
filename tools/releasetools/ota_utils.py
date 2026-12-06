@@ -465,7 +465,9 @@ def CalculateRuntimeDevicesAndFingerprints(default_build_info,
   build_info_set = ComputeRuntimeBuildInfos(default_build_info,
                                             boot_variable_values)
   for runtime_build_info in build_info_set:
-    device_names.add(runtime_build_info.device)
+    # ota_override_device may list several devices separated by commas, but
+    # recovery reads the metadata device list split on "|".
+    device_names.update(runtime_build_info.device.split(","))
     fingerprints.add(runtime_build_info.fingerprint)
   return device_names, fingerprints
 
